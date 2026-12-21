@@ -23,10 +23,10 @@ body>header{border-color:#ded8cf}body>header img{filter:none}body>header .pill{b
 main h1{font-size:clamp(44px,5vw,86px);line-height:1.03}
 main p,li{max-width:720px;line-height:1.65}li{padding:7px}
 .lead{font-size:20px}.grid{margin-bottom:32px;row-gap:36px}.three{grid-template-columns:repeat(3,1fr)}.card small{font-size:10px;letter-spacing:1px;color:#914422;margin:0 0 10px}.card small:before{display:none}.card .row{flex-direction:row;gap:4px}.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw}.split .photo{width:100%;margin:0}.filters{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:12px}
-footer{display:grid;grid-template-columns:minmax(0,430px) minmax(max-content,1fr);align-items:start;gap:32px 100px;padding:56px 0}footer a{display:block;margin-bottom:14px}.footer-nav{display:flex;align-items:flex-start;justify-content:flex-end;gap:120px}.footer-brand{max-width:430px}.footer-logo{width:132px;margin:-14px 0 4px -11px}.footer-logo img{display:block;width:100%;height:auto}.footer-brand p{margin:0 0 20px;line-height:1.65}.footer-socials{display:flex;align-items:center;flex-wrap:wrap;gap:16px}.footer-socials a{display:grid;place-items:center;width:42px;height:42px;margin:0;border:1px solid #cfc8bc;border-radius:50%;transition:background-color .2s,color .2s,border-color .2s}.footer-socials a:hover{background:#241e18;color:white;border-color:#241e18}.footer-socials svg{width:21px;height:21px}footer a:hover,form a{text-decoration:underline}aside{background:#241e18;color:white;padding:18px 5.5vw;font-size:13px}
+footer{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start;gap:32px 6vw;padding:56px 0}footer a{display:block;margin-bottom:14px}.footer-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 4vw;line-height:1.5}.footer-brand{max-width:430px}.footer-logo img{display:block;width:100%;height:auto}.footer-brand p{margin:0 0 20px;line-height:1.65}.footer-socials{display:flex;align-items:center;flex-wrap:wrap;gap:16px}.footer-socials a{display:grid;place-items:center;width:42px;height:42px;margin:0;border:1px solid #cfc8bc;border-radius:50%;transition:background-color .2s,color .2s,border-color .2s}.footer-socials a:hover{background:#241e18;color:white;border-color:#241e18}.footer-socials svg{width:21px;height:21px}footer a:hover,form a{text-decoration:underline}aside{background:#241e18;color:white;padding:18px 5.5vw;font-size:13px}
 form{background:#eee9df;border-radius:22px;padding:28px}input,select,textarea{min-width:0}form textarea{height:95px}#status{margin-top:16px}details:last-of-type{margin-bottom:26px}
 @media(max-width:1000px){nav{gap:14px;font-size:16px}header{gap:10px}header .pill{font-size:15px}header img{width:70px}}
-@media(max-width:760px){.split,.three{grid-template-columns:1fr}.split>.photo{max-width:420px}.filters{grid-template-columns:1fr 1fr}footer{grid-template-columns:minmax(0,1fr);gap:28px}.footer-nav{gap:clamp(20px,calc(89vw - 220px),120px)}nav{display:none}#menu{display:block}.split{align-items:start}form{padding:18px}}
+@media(max-width:760px){.split,.three{grid-template-columns:1fr}.split>.photo{max-width:420px}.filters{grid-template-columns:1fr 1fr}nav{display:none}#menu{display:block}.split{align-items:start}form{padding:18px}}
 @media(min-width:721px) and (max-width:760px){nav.open{display:grid;position:absolute;top:88px;right:5%;background:white;color:black;padding:24px;z-index:5}}
 
 .wordmark{display:grid;justify-items:center;width:6.8em;font:700 15px/1.2 Arial,sans-serif;letter-spacing:.11em;text-transform:uppercase}
@@ -39,11 +39,15 @@ form{background:#eee9df;border-radius:22px;padding:28px}input,select,textarea{mi
 .company{display:grid;gap:6px;font-style:normal;font-size:16px;line-height:1.5;overflow-wrap:anywhere;margin:0 0 24px}
 .company a{width:fit-content;max-width:100%;margin:0;text-decoration:underline;text-underline-offset:3px}
 footer .company{grid-column:1/-1;margin:0;border-top:1px solid #cfc8bc;padding-top:24px;grid-template-columns:1fr 1fr}
-footer .company span:last-of-type{grid-row:3}
+footer .company span:last-of-type{grid-row:3;max-width:46ch}
 footer .company a{grid-column:2;grid-row:1}
 footer .company a:last-child{grid-row:2}
 @media(max-width:800px){
  header .wordmark{font-size:12px}
+ footer{grid-template-columns:minmax(0,1fr);gap:24px;padding:36px 0}
+ .footer-brand{max-width:none}
+ .footer-nav{gap:16px}
+ .footer-nav a{margin-bottom:10px}
  footer .company{display:flex;flex-direction:column}
 }
 
