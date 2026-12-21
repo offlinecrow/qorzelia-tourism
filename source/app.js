@@ -3,12 +3,12 @@ $('menu').onclick=()=>$('menu').setAttribute('aria-expanded',$('nav').classList.
 let pos=0
 function slide(d){
  pos=(pos+d+3)%3
- $('scene').style.background=pos?'url(tours.png) right '+(pos===1?'top':'bottom')+' / '+(innerWidth>$('scene').offsetHeight?'202% auto':'auto 202%'):''
+ $('scene').dataset.slide=pos
  $('place').textContent=['Lahbab Desert, Dubai','Downtown Dubai','Grand Mosque, Abu Dhabi'][pos]
  $('num').textContent='0'+(pos+1)
  $('progress').style.width=(pos+1)*100/3+'%'
 }
-if($('scene'))window.onresize=()=>slide(0)
+
 if($('search')){
  const list=document.querySelector('.grid'),cards=[...list.children]
  function filter(){
@@ -45,7 +45,7 @@ if(choice){
 }
 if(form){
  const local=location.hostname==='127.0.0.1'&&location.port==='8765'
- if(local)$('send').textContent='Save to local inbox ↗'
+ if(local)$('send').textContent='Save to local inbox'
  form.onsubmit=async event=>{
  event.preventDefault()
  const data=Object.fromEntries(new FormData(form))
