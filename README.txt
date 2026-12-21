@@ -1,4 +1,4 @@
-MARHABA local preview
+QORZELIA local preview
 Open index.html directly. Forms download text files.
 For the local inbox run python3 server.py from this folder and visit http://127.0.0.1:8765/
 View inbox.jsonl in a text editor. Stop the server with Control-C. Use test data only.

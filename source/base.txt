@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Marhaba — UAE Tours & Experiences</title>
+<title>Qorzelia — UAE Tours & Experiences</title>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#faf8f3;color:#241e18;font:16px Arial,sans-serif}button,a,select,input{font:inherit;color:inherit}button,a{cursor:pointer;text-decoration:none}button{background:none;border:none;padding:0}button:not(.pill):not(.card):not(.close):not(#menu):not(.controls button){font-size:18px;font-weight:600}header,nav,.row,footer,.controls,.pill{display:flex;align-items:center;justify-content:space-between;gap:20px}
 .hero{height:clamp(680px,87svh,940px);position:relative;color:white;background:#532916;isolation:isolate}
@@ -27,23 +27,23 @@ section{padding:76px 0;border-bottom:1px solid #cfc8bc}h2{font-size:clamp(42px,5
 <div id="scene" data-slide="0" aria-hidden="true">
 <span class="scene-layer"></span><span class="scene-layer"></span><span class="scene-layer"></span>
 </div>
-<header><a href="#home"><img src="MARHABA.png" alt="Marhaba"></a>
+<header><a href="#home"><span class="wordmark"><span><img src="qorzelia-mark.png" alt=""></span>Qorzelia</span></a>
 <nav id="nav"><a href="#home">Home</a><a href="#tours">Experiences</a><a href="#about">About us</a><a href="#faq">FAQs</a></nav>
 <button class="pill" onclick="plan()">Plan your trip</button><button id="menu" aria-label="Toggle navigation" onclick="nav.classList.toggle('open')">☰</button></header>
 <div class="copy"><small>UAE tours & experiences</small><h1>Discover the<br><em>Emirates.</em></h1><a class="pill" href="#tours">Explore experiences</a></div>
 <div class="row bottom"><div class="controls"><button aria-label="Previous destination" onclick="slide(-1)">←</button><button aria-label="Next destination" onclick="slide(1)">→</button>　<span id="num">01</span><div class="track"><div id="progress"></div></div><span>03</span></div>
 <div class="location"><svg width="18" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 10Q20 15 12 22Q4 15 4 10A8 8 0 1 1 20 10Z"/><circle cx="12" cy="10" r="3"/></svg><span id="place" aria-live="polite">Lahbab Desert, Dubai</span></div></div></div>
 <main><section id="tours"><h2>Signature <em>experiences</em></h2><div class="grid" id="cards"></div><p>Sample prices per guest in AED. Dates and rates require confirmation.</p></section>
-<section id="about"><div class="row"><h2>About <em>Marhaba</em></h2><button class="pill dark" onclick="plan()">Plan your trip</button></div>
-<p style="max-width:650px;font-size:20px">Marhaba means welcome. We help you plan days across the UAE, from a quiet morning at the Grand Mosque to a sunset drive through the red dunes of Lahbab.</p></section>
+<section id="about"><div class="row"><h2>About <em>Qorzelia</em></h2><button class="pill dark" onclick="plan()">Plan your trip</button></div>
+<p style="max-width:650px;font-size:20px">We help you plan days across the UAE, from a quiet morning at the Grand Mosque to a sunset drive through the red dunes of Lahbab.</p></section>
 <section id="faq"><h2>Before you <em>go</em></h2>
 <details><summary>How do I request a tour?</summary><p>Choose an experience, date and group size to prepare a request. This preview lets you save the details locally. It cannot send requests or reserve places.</p></details>
 <details><summary>Can I arrange hotel pickup?</summary><p>Add your hotel and preferred pickup time to your request so transport and any extra cost can be confirmed.</p></details>
 <details><summary>Can we plan a private tour?</summary><p>Choose “Custom itinerary” and describe your group, preferred stops and dates in the notes.</p></details></section></main>
-<footer>© Marhaba Tourism <a href="#home">Back to top ↑</a></footer>
+<footer>© Qorzelia Trading FZ - LLC <a href="#home">Back to top ↑</a></footer>
 <dialog id="trip"><div class="row"><h2>Plan your trip</h2><button class="close" aria-label="Close" onclick="trip.close()">×</button></div>
 <form id="request"><label>Experience<select id="tour"></select></label><p id="info"></p><label>Preferred date<input type="date" id="day" required></label><label>Guests<input id="guests" type="number" min="1" required value="2"></label><label>Notes (optional)<input id="notes" placeholder="Hotel, pickup or special requests"></label><p id="total"></p><button class="pill dark">Prepare request</button></form>
-<div id="result" hidden><p>Your request is ready to save. No booking has been sent or confirmed.</p><textarea readonly id="summaryText"></textarea><a class="pill dark" id="download" download="Marhaba-request.txt">Save request</a> <button onclick="edit()">Edit</button></div></dialog>
+<div id="result" hidden><p>Your request is ready to save. No booking has been sent or confirmed.</p><textarea readonly id="summaryText"></textarea><a class="pill dark" id="download" download="Qorzelia-request.txt">Save request</a> <button onclick="edit()">Edit</button></div></dialog>
 <script>
 const data=[
 ['Evening Desert Safari','6 hours',195,'Drive over the dunes of Lahbab, stop for a camel ride and watch the sunset before dinner at camp.'],
@@ -80,7 +80,7 @@ edit();trip.showModal()
 request.oninput=update
 request.onsubmit=e=>{
 e.preventDefault()
-summaryText.value=['Marhaba tour inquiry',data[tour.value][0],day.value,guests.value+' guests',total.textContent,notes.value].join('\n')
+summaryText.value=['Qorzelia tour inquiry',data[tour.value][0],day.value,guests.value+' guests',total.textContent,notes.value].join('\n')
 download.href='data:text/plain;charset=utf-8,'+encodeURIComponent(summaryText.value)
 request.hidden=true;result.hidden=false
 }

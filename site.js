@@ -61,7 +61,7 @@ if(form){
  }else{
  const a=document.createElement('a')
  a.href='data:text/plain;charset=utf-8,'+encodeURIComponent(Object.entries(data).map(([k,v])=>k+': '+v).join('\n'))
- a.download='Marhaba-inquiry.txt'
+ a.download='Qorzelia-inquiry.txt'
  a.click()
  $('status').textContent='Download prepared. No inquiry sent or booking confirmed.'
  }

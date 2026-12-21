@@ -2,7 +2,7 @@ from http.server import HTTPServer,SimpleHTTPRequestHandler
 from pathlib import Path
 import os,json
 os.chdir(Path(__file__).parent)
-allowed={'/'+p.name for p in Path('.').glob('*.html')}|{'/site.js','/style.css','/dunes.png','/tours.png','/collection.png','/experiences.png','/MARHABA.png'}
+allowed={'/'+p.name for p in Path('.').glob('*.html')}|{'/site.js','/style.css','/dunes.png','/tours.png','/collection.png','/experiences.png','/qorzelia-mark.png'}
 class Handler(SimpleHTTPRequestHandler):
  def send_head(self):
   self.path=self.path.split('?')[0]
