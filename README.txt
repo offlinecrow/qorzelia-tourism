@@ -1,5 +1,5 @@
 QORZELIA local preview
-Open index.html directly. Forms download text files.
+Hosted forms post to FormSubmit. Confirm the activation email for each deployed site before relying on delivery. For offline testing use the local inbox with JavaScript enabled.
 For the local inbox run python3 server.py from this folder and visit http://127.0.0.1:8765/
 View inbox.jsonl in a text editor. Stop the server with Control-C. Use test data only.
 To edit the catalog or templates change source/build.py and run python3 source/build.py from this folder. Shared scripts and additional CSS live in source/.

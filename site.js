@@ -41,32 +41,22 @@ if(choice){
  guests.max=limit||100
  const group=limit!==undefined
  $('estimate').textContent=!rate?'Price on request':!guests.validity.valid?'Choose between 1 and '+guests.max+' guests.':'Sample total AED '+rate*(group?1:Number(guests.value))+(group?' per group'+(limit?' · up to '+limit+' guests':' · confirm capacity'):'')
+ form.elements.namedItem('estimate').value=$('estimate').textContent
  }
  form.oninput()
 }
-if(form){
- const local=location.hostname==='127.0.0.1'&&location.port==='8765'
- if(local)$('send').textContent='Save to local inbox'
+if(form && location.hostname==='127.0.0.1' && location.port==='8765'){
+ $('send').textContent='Save to local inbox'
  form.onsubmit=async event=>{
- event.preventDefault()
- const data=Object.fromEntries(new FormData(form))
- if(choice)data.estimate=$('estimate').textContent
- $('send').disabled=true
- try{
- if(local){
- const res=await fetch('/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
- if(!res.ok)throw Error()
- form.hidden=true
- $('status').textContent='Saved to the local inbox. No email sent or booking confirmed.'
- }else{
- const a=document.createElement('a')
- const operator=Array.from(document.querySelector('main address.company').children,el=>el.textContent).join('\n')
- a.href='data:text/plain;charset=utf-8,'+encodeURIComponent(operator+'\n\n'+Object.entries(data).map(([k,v])=>k+': '+v).join('\n'))
- a.download='Qorzelia-inquiry.txt'
- a.click()
- $('status').textContent='Download prepared. No inquiry sent or booking confirmed.'
- }
- }catch{$('status').textContent='Could not save. Check the local server and try again.'}
- finally{$('send').disabled=false}
+  event.preventDefault()
+  const data=Object.fromEntries(new FormData(form))
+  $('send').disabled=true
+  try{
+   const res=await fetch('/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+   if(!res.ok)throw Error()
+   form.hidden=true
+   $('status').textContent='Saved to the local inbox. No email sent or booking confirmed.'
+  }catch{$('status').textContent='Could not save. Check the local server and try again.'}
+  finally{$('send').disabled=false}
  }
 }
