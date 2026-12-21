@@ -60,7 +60,7 @@ if(form){
  $('status').textContent='Saved to the local inbox. No email sent or booking confirmed.'
  }else{
  const a=document.createElement('a')
- const operator=Array.from(document.querySelector('.contact-bar address').children,el=>el.textContent).join('\n')
+ const operator=Array.from(document.querySelector('main address.company').children,el=>el.textContent).join('\n')
  a.href='data:text/plain;charset=utf-8,'+encodeURIComponent(operator+'\n\n'+Object.entries(data).map(([k,v])=>k+': '+v).join('\n'))
  a.download='Qorzelia-inquiry.txt'
  a.click()
